@@ -7,7 +7,7 @@ A starter implementation for a Pump.fun-style launchpad where tokens are anchore
 - Constant-product bonding-curve math in JavaScript.
 - Zcash inscription payload builders for launches and checkpoints.
 - Protocol simulator for buy/sell/graduation behavior.
-- EVM launchpad skeleton that stores the Zcash inscription ID and ZEC asset adapter.
+- EVM contracts for token creation, ZEC-denominated bonding-curve markets, inscription-linked launch records, and native ZEC payment credits.
 - Static light grey launch/trading UI in `public/`.
 - Native ZEC payment-intent gateway primitives for users who pay from Zcash L1.
 
