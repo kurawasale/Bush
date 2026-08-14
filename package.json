@@ -1,0 +1,11 @@
+{
+  "name": "zec-inscription-launchpad",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ZEC-denominated inscription-token launchpad prototype with bonding-curve trading primitives.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "node scripts/dev-server.js"
+  }
+}
