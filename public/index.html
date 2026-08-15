@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZEC Pump Launchpad</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="nav" aria-label="Primary">
+        <div class="brand">
+          <span class="brand-mark">Z</span>
+          <span>ZEC Pump</span>
+        </div>
+        <button class="ghost-button" id="connect-wallet" type="button">Connect ZEC</button>
+      </nav>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Zcash inscription launchpad</p>
+          <h1>Launch on Zcash. Trade with ZEC.</h1>
+          <p>
+            A light, fast launchpad UI for inscription-anchored tokens that route
+            trading through a ZEC-denominated smart-contract market.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#launch">Launch token</a>
+            <a class="secondary-button" href="#markets">View markets</a>
+          </div>
+        </div>
+        <aside class="stats-card" aria-label="Protocol statistics">
+          <span>Protocol status</span>
+          <strong id="protocol-status">Demo live</strong>
+          <dl>
+            <div><dt>ZEC reserve</dt><dd id="total-reserve">128.42</dd></div>
+            <div><dt>Launches</dt><dd id="total-launches">42</dd></div>
+            <div><dt>Graduated</dt><dd id="total-graduated">7</dd></div>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="grid" id="launch">
+        <form class="panel launch-panel" id="launch-form">
+          <div class="section-heading">
+            <p class="eyebrow">Create</p>
+            <h2>Launch inscription token</h2>
+          </div>
+          <label>
+            Token name
+            <input id="token-name" value="Grey Zcash" />
+          </label>
+          <label>
+            Ticker
+            <input id="token-ticker" value="GREYZ" maxlength="8" />
+          </label>
+          <label>
+            ZEC graduation target
+            <input id="token-target" value="100" inputmode="decimal" />
+          </label>
+          <button class="primary-button full" id="preview-launch" type="submit">Launch demo token</button>
+          <output class="notice" id="launch-output">Ready to inscribe and open the ZEC market.</output>
+        </form>
+
+        <section class="panel trade-panel" aria-label="Trading panel">
+          <div class="section-heading">
+            <p class="eyebrow">Trade</p>
+            <h2 id="preview-title">GREYZ / ZEC</h2>
+          </div>
+          <div class="curve-card">
+            <div>
+              <span>Bonding curve</span>
+              <strong id="curve-progress">64%</strong>
+            </div>
+            <div class="progress"><span id="curve-bar" style="width: 64%"></span></div>
+          </div>
+          <div class="trade-box">
+            <button class="tab active" data-side="buy" type="button">Buy</button>
+            <button class="tab" data-side="sell" type="button">Sell</button>
+            <label>
+              You pay
+              <div class="amount-row"><input id="pay-amount" value="1.00" inputmode="decimal" /><span id="pay-symbol">ZEC</span></div>
+            </label>
+            <label>
+              You receive
+              <div class="amount-row"><input id="receive-amount" value="8,420,000" readonly /><span id="receive-ticker">GREYZ</span></div>
+            </label>
+            <button class="primary-button full" id="execute-trade" type="button">Buy with ZEC</button>
+            <output class="notice" id="trade-output">Quote is simulated locally until contracts are deployed.</output>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel native-zec">
+        <div class="section-heading row-heading">
+          <div>
+            <p class="eyebrow">Native ZEC route</p>
+            <h2>Pay from Zcash, trade on the market</h2>
+          </div>
+          <span class="badge">Intent gateway</span>
+        </div>
+        <div class="native-flow">
+          <article><strong>1</strong><span>Create buy intent</span><em>Market locks quote</em></article>
+          <article><strong>2</strong><span>Send native ZEC</span><em>Zcash tx confirms</em></article>
+          <article><strong>3</strong><span>Credit trade</span><em>Gateway executes buy</em></article>
+        </div>
+        <button class="secondary-button full" id="native-intent" type="button">Create native ZEC intent</button>
+        <output class="notice" id="intent-output">No native ZEC intent yet.</output>
+      </section>
+
+      <section class="panel markets" id="markets">
+        <div class="section-heading row-heading">
+          <div>
+            <p class="eyebrow">Live</p>
+            <h2>ZEC markets</h2>
+          </div>
+          <span class="badge">Light grey UI</span>
+        </div>
+        <div class="market-list" id="market-list"></div>
+      </section>
+    </main>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
